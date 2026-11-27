@@ -96,9 +96,10 @@ done
 
 # ---------------------------------------------------------------- GUI
 hdr "Terminal GUI"
-GUI="$(find / -xdev -name soc-gui.py -not -path '*/.git/*' 2>/dev/null | head -1)"
+GUI_NAME="${GUI_NAME:-pi_tui.py}"
+GUI="$(find / -xdev -name "$GUI_NAME" -not -path '*/.git/*' 2>/dev/null | head -1)"
 if [[ -z $GUI ]]; then
-  fail "soc-gui.py is not on this Pi. git pull / clone your repo, then run this script again."
+  fail "$GUI_NAME is not on this Pi. git pull / clone your repo, then run this script again."
 else
   echo "  Found: $GUI"
   chmod +x "$GUI"
