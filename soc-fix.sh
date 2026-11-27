@@ -104,7 +104,9 @@ else
   echo "  Found: $GUI"
   chmod +x "$GUI"
   if [[ -f $TEST_SCRIPT ]]; then
-    if grep -q '/home/pi/soc-gui.py' "$TEST_SCRIPT"; then
+    if grep -qF "$GUI" "$TEST_SCRIPT"; then
+      :   # already points at the right file (re-run) - leave it alone
+    elif grep -q '/home/pi/soc-gui.py' "$TEST_SCRIPT"; then
       sed -i "s|/home/pi/soc-gui.py|$GUI|g" "$TEST_SCRIPT"
     else
       set_var GUI_CMD "python3 $GUI"
